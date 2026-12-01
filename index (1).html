@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threads Studio Pro – Biến bài Threads thành video Shorts/Reels tự động</title>
+<meta name="description" content="Phần mềm desktop tự động hóa làm video dọc 9:16 từ bài Threads. Giọng đọc AI, xuất MP4 bằng GPU. Giá từ 200.000đ. Liên hệ Zalo 0337727308.">
+<style>
+:root{--bg:#f7f8fc;--surface:#fff;--text:#12172b;--muted:#5b6482;--line:#e3e6f1;--brand:#5b5bf0;--brand2:#9b5cf6;--accent:#0ea5e9;--ok:#10b981;--zalo:#0068ff;--shadow:0 10px 30px rgba(40,50,120,.10);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1020;--surface:#161a30;--text:#eef0fa;--muted:#a3abc9;--line:#262c4a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1020;--surface:#161a30;--text:#eef0fa;--muted:#a3abc9;--line:#262c4a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:18px;display:flex;gap:8px;align-items:center}
+.nav nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.nav nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-zalo{background:var(--zalo);color:#fff;box-shadow:0 8px 20px rgba(0,104,255,.35)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:9px 18px;font-size:14px}
+.hero{padding:64px 0 48px;background:radial-gradient(900px 400px at 85% -10%,rgba(155,92,246,.22),transparent),radial-gradient(700px 400px at 0% 0%,rgba(14,165,233,.16),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:13px;font-weight:700}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:16px 0;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.trust b{color:var(--ok)}
+.phone{width:min(240px,70%);aspect-ratio:9/16;margin:0 auto;border-radius:30px;background:linear-gradient(160deg,#1c1f3d,#2b2370);padding:12px;box-shadow:var(--shadow);position:relative}
+.screen{height:100%;border-radius:20px;background:linear-gradient(180deg,#232a5c,#3b2a7a);padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff;font-size:12px;overflow:hidden}
+.card{background:#fff;color:#12172b;border-radius:12px;padding:10px;font-size:11.5px;line-height:1.4;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.card i{font-style:normal;font-weight:700;color:#5b5bf0;display:block;margin-bottom:2px}
+.vid{flex:1;border-radius:12px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 10px,rgba(255,255,255,.14) 10px 20px);display:grid;place-items:center;font-weight:700;letter-spacing:1px}
+.sub{text-align:center;background:rgba(0,0,0,.45);border-radius:8px;padding:6px;font-weight:700}
+.badge{position:absolute;right:-6px;top:30px;background:var(--surface);color:var(--text);padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:var(--shadow)}
+.badge.b2{right:auto;left:-10px;top:auto;bottom:60px}
+section{padding:64px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 38px}
+.head h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;line-height:1.25}
+.head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s}
+.f:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%,transparent),color-mix(in srgb,var(--brand2) 18%,transparent));margin-bottom:14px}
+.f h3{margin:0 0 6px;font-size:18px}
+.f p{margin:0;color:var(--muted);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;margin-bottom:12px}
+.st h3{margin:0 0 4px;font-size:16px}.st p{margin:0;color:var(--muted);font-size:14px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.p{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;position:relative}
+.p.hot{border:2px solid var(--brand);box-shadow:var(--shadow);transform:translateY(-8px)}
+.p .pop{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.p h3{margin:0;font-size:20px}
+.amt{font-size:38px;font-weight:800;margin:10px 0 4px;letter-spacing:-1px}
+.amt small{font-size:15px;color:var(--muted);font-weight:500}
+.p ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:10px;flex:1;font-size:15px}
+.p li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:10px}
+.p .btn{width:100%}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:800px;margin:0 auto}
+.pains div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;max-width:760px;margin:0 auto 12px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.final{background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:28px;padding:48px 24px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.final h2{margin:0 0 10px;font-size:clamp(24px,4vw,34px)}
+.final p{margin:0 auto 24px;max-width:520px;opacity:.92}
+.final .btn-zalo{background:#fff;color:var(--zalo);box-shadow:none}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{padding:30px 0 110px;text-align:center;color:var(--muted);font-size:14px}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:8px;background:var(--zalo);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(0,104,255,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 10px 26px rgba(0,104,255,.45),0 0 0 0 rgba(0,104,255,.45)}50%{box-shadow:0 10px 26px rgba(0,104,255,.45),0 0 0 12px rgba(0,104,255,0)}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:860px){
+.nav nav{display:none}
+.hero{padding:40px 0 32px}.hero .wrap{grid-template-columns:1fr;text-align:center}
+.lead{margin:0 auto}.cta,.trust{justify-content:center}
+.grid,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.pains{grid-template-columns:1fr}
+.p.hot{transform:none}section{padding:48px 0}.badge{right:6px}.badge.b2{left:6px}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.btn{width:100%}.cta .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#top" class="logo">🧵 Threads Studio Pro</a>
+  <nav><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+  <a class="btn btn-zalo btn-sm" href="https://zalo.me/0337727308" target="_blank" rel="noopener">💬 Chat Zalo</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="tag">🔥 Phần mềm desktop · Chạy trên máy bạn</span>
+    <h1>Biến bài Threads thành <span>video Shorts / Reels</span> chỉ vài cú click</h1>
+    <p class="lead">Dán link bài viết Threads, phần mềm tự cào nội dung, đọc bằng giọng AI tiếng Việt và xuất video dọc 1080×1920 sẵn sàng đăng TikTok, Reels, Shorts.</p>
+    <div class="cta">
+      <a class="btn btn-zalo" href="https://zalo.me/0337727308" target="_blank" rel="noopener">💬 Nhắn Zalo để mua ngay</a>
+      <a class="btn btn-ghost" href="#bang-gia">Xem bảng giá</a>
+    </div>
+    <div class="trust"><span><b>✓</b> Giá chỉ từ 200.000đ</span><span><b>✓</b> Mua 1 lần dùng lâu dài</span><span><b>✓</b> Có hướng dẫn cài đặt</span></div>
+  </div>
+  <div style="position:relative">
+    <div class="phone"><div class="screen">
+      <div class="card"><i>@nguoidung · Threads</i>Hôm nay đi làm về mới biết sếp đổi lịch họp lúc 5h chiều…</div>
+      <div class="vid">▶ VIDEO PHỤ</div>
+      <div class="sub">Phụ đề tự động</div>
+    </div></div>
+    <div class="badge">🎙️ 22 giọng AI Việt</div>
+    <div class="badge b2">⚡ Xuất MP4 bằng GPU</div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="head"><h2>Làm video thủ công rất mất thời gian?</h2><p>Threads Studio Pro gom toàn bộ quy trình vào một công cụ duy nhất.</p></div>
+  <div class="pains">
+    <div>😩 Ngồi copy từng bài, dựng từng video hàng giờ liền</div>
+    <div>🎧 Tìm giọng đọc, ghép âm thanh, căn phụ đề thủ công</div>
+    <div>🐢 Mỗi ngày chỉ làm được vài video, khó lên kênh đều</div>
+    <div>🧩 Dùng nhiều phần mềm rời rạc, dễ rối và tốn công</div>
+  </div>
+</div></section>
+
+<section id="tinh-nang" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="head"><h2>Tính năng nổi bật</h2><p>Mọi thứ cần để sản xuất video dạng kể chuyện, bình luận Threads hàng loạt.</p></div>
+  <div class="grid">
+    <div class="f"><div class="ic">🔗</div><h3>Cào bài Threads hàng loạt</h3><p>Dán nhiều link một lúc, phần mềm tự lấy nội dung và xử lý theo hàng đợi.</p></div>
+    <div class="f"><div class="ic">🎙️</div><h3>Giọng đọc AI tiếng Việt</h3><p>Kết hợp CapCut (22 giọng), VieNeu-TTS offline có nhân bản giọng và Edge TTS.</p></div>
+    <div class="f"><div class="ic">📱</div><h3>Sân khấu 9:16 kéo-thả</h3><p>Kéo chuột đổi vị trí thẻ bình luận và khung video phụ, xem trước ngay.</p></div>
+    <div class="f"><div class="ic">✍️</div><h3>Tự bung từ viết tắt</h3><p>Chuẩn hóa teencode, từ viết tắt để giọng đọc tự nhiên, không bị đọc sai.</p></div>
+    <div class="f"><div class="ic">🎵</div><h3>Nhạc nền &amp; SFX meme</h3><p>Có sẵn nhạc nền và âm thanh meme mẫu, thêm kho riêng của bạn dễ dàng.</p></div>
+    <div class="f"><div class="ic">⚡</div><h3>Xuất video nhanh</h3><p>Render bằng FFmpeg, hỗ trợ GPU NVENC (card NVIDIA) hoặc x264 trên CPU.</p></div>
+  </div>
+</div></section>
+
+<section id="cach-dung"><div class="wrap">
+  <div class="head"><h2>Chỉ 4 bước có video</h2><p>Không cần biết dựng phim, không cần kinh nghiệm.</p></div>
+  <div class="steps">
+    <div class="st"><h3>Dán link</h3><p>Thêm link bài Threads hoặc nhập kịch bản.</p></div>
+    <div class="st"><h3>Chọn giọng</h3><p>Chọn giọng đọc AI và nhạc nền ưa thích.</p></div>
+    <div class="st"><h3>Chỉnh bố cục</h3><p>Kéo-thả thẻ bình luận trên sân khấu 9:16.</p></div>
+    <div class="st"><h3>Xuất MP4</h3><p>Nhận video 1080×1920 để đăng ngay.</p></div>
+  </div>
+</div></section>
+
+<section id="bang-gia" style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="head"><h2>Bảng giá</h2><p>Chọn gói phù hợp. Thanh toán sau khi chat Zalo xác nhận.</p></div>
+  <div class="price">
+    <div class="p"><h3>Cơ bản</h3><div class="amt">200K<small> đ</small></div><p style="margin:0;color:var(--muted);font-size:14px">Tự cài theo hướng dẫn</p>
+      <ul><li>Trọn bộ phần mềm</li><li>Tài liệu cài đặt chi tiết</li><li>Nhạc nền &amp; SFX mẫu</li></ul>
+      <a class="btn btn-ghost" href="https://zalo.me/0337727308" target="_blank" rel="noopener">Mua gói Cơ bản</a></div>
+    <div class="p hot"><span class="pop">⭐ Được chọn nhiều nhất</span><h3>Tiêu chuẩn</h3><div class="amt">300K<small> đ</small></div><p style="margin:0;color:var(--muted);font-size:14px">Cài giúp qua Zalo</p>
+      <ul><li>Mọi thứ trong gói Cơ bản</li><li>Hỗ trợ cài đặt từ xa</li><li>Hướng dẫn thao tác lần đầu</li><li>Hỗ trợ lỗi trong 7 ngày</li></ul>
+      <a class="btn btn-zalo" href="https://zalo.me/0337727308" target="_blank" rel="noopener">Mua gói Tiêu chuẩn</a></div>
+    <div class="p"><h3>Pro</h3><div class="amt">400K<small> đ</small></div><p style="margin:0;color:var(--muted);font-size:14px">Hỗ trợ dài hơn</p>
+      <ul><li>Mọi thứ trong gói Tiêu chuẩn</li><li>Hỗ trợ 30 ngày</li><li>Tư vấn cấu hình giọng đọc, bố cục</li><li>Ưu tiên khi có bản cập nhật</li></ul>
+      <a class="btn btn-ghost" href="https://zalo.me/0337727308" target="_blank" rel="noopener">Mua gói Pro</a></div>
+  </div>
+  <p class="note">Cần tư vấn chọn gói? Nhắn Zalo <b>0337727308</b>, phản hồi nhanh.</p>
+</div></section>
+
+<section id="hoi-dap"><div class="wrap">
+  <div class="head"><h2>Câu hỏi thường gặp</h2></div>
+  <details><summary>Máy mình cần cấu hình gì?</summary><p>Máy Windows có cài Python 3.10 trở lên và FFmpeg. Có card NVIDIA sẽ render nhanh hơn, nhưng máy chỉ có CPU vẫn chạy được.</p></details>
+  <details><summary>Mình không rành kỹ thuật có dùng được không?</summary><p>Được. Phần mềm có file chạy .bat và tài liệu hướng dẫn. Chọn gói Tiêu chuẩn hoặc Pro để được hỗ trợ cài từ xa qua Zalo.</p></details>
+  <details><summary>Giọng đọc AI có tốn phí thêm không?</summary><p>Phần mềm tích hợp nhiều nguồn giọng. Một số nguồn chạy offline, một số cần kết nối mạng. Chi tiết mình sẽ hướng dẫn khi bạn nhắn Zalo.</p></details>
+  <details><summary>Thanh toán và nhận file thế nào?</summary><p>Bạn nhắn Zalo 0337727308, chọn gói và thanh toán theo hướng dẫn. Sau đó mình gửi file và tài liệu cài đặt cho bạn.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final">
+  <h2>Sẵn sàng làm video nhanh gấp nhiều lần?</h2>
+  <p>Nhắn Zalo ngay để được tư vấn và nhận phần mềm. Giá chỉ từ 200.000đ.</p>
+  <div class="cta" style="justify-content:center;margin:0">
+    <a class="btn btn-zalo" href="https://zalo.me/0337727308" target="_blank" rel="noopener">💬 Chat Zalo: 0337727308</a>
+    <button class="btn btn-ghost" id="copy" type="button">📋 Sao chép số Zalo</button>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Threads Studio Pro · Liên hệ Zalo 0337727308</div></footer>
+<a class="float" href="https://zalo.me/0337727308" target="_blank" rel="noopener">💬 Chat Zalo</a>
+<div class="toast" id="toast">Đã sao chép số Zalo</div>
+<script>
+document.getElementById('copy').addEventListener('click',function(){
+  var t=document.getElementById('toast');
+  function show(m){t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},1800)}
+  try{navigator.clipboard.writeText('0337727308').then(function(){show('Đã sao chép số Zalo')},function(){show('Số Zalo: 0337727308')})}catch(e){show('Số Zalo: 0337727308')}
+});
+</script>
+</body>
+</html>
